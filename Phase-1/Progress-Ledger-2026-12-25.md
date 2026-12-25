@@ -142,3 +142,21 @@ Record each decision here when resolved. Do not fill these in by assumption.
 - Blockers/open questions: None for the push; GitHub connection verified 12:45.
 - Status after session: Phase 1 — In Progress; documents verified and ready to push.
 - Next permitted action: Push the four revised documents to `emo412/pigeon-game-docs`, branch `main`, under `Phase-1/`, in one commit; verify the commit and read the uploaded files back.
+
+### 25 Dec 2026, 12:47 Asia/Dhaka — Phase 1 Revision 2 pushed to GitHub
+- Phase: 1
+- Work performed: Pushed the four revised Phase 1 documents to `https://github.com/emo412/pigeon-game-docs`, branch `main`, under `Phase-1/`, in one commit (9e273b123777115c95dcdf9d537be4fe36e698cc, "Phase 1 (Revision 2): corrected GDD, Open Decisions, MVP Scope and Progress Ledger", 12:47:17 +06). Verified the commit via `list_commits` (head commit matches) and read all four files back from GitHub — sha256 of each read-back file matches the local file exactly (GDD 099aff2f…, Open Decisions 2f459e7a…, MVP-Scope 569beeac…, Ledger 8579dd23…). Write permission is proven by the successful push. Sync record saved at `workspace/pigeon-game/github-push.muse-github-snapshot-sync.json`. Note: the provider created an empty README.md in a preceding "Initial commit" (9556077156f771ab6fb193209761639ca6d78f88, 12:47:15 +06) during repository initialisation, as the snapshot-push procedure warned could happen; it was not selected by Muse and is a 0-byte file at the repository root. The GitHub copy of this ledger is the pre-push version — it does not contain this entry, which can only be written after the push; the local ledger is the authoritative record and this entry will travel with the next push.
+- Files/outputs created or changed: `Phase-1/GDD-v1.0.md`, `Phase-1/GDD-Open-Decisions.md`, `Phase-1/MVP-Scope.md`, `Phase-1/Progress-Ledger-2026-12-25.md` (all on GitHub, branch `main`); local sync record `workspace/pigeon-game/github-push.muse-github-snapshot-sync.json`; staging directory `workspace/pigeon-game/github-push/` and manifest `workspace/pigeon-game/github-push-manifest` (retained for the next push).
+- Decisions approved: None — the user authorised the push only; Phase 1 remains In Progress pending ChatGPT review of the uploaded documents and user approval.
+- Blockers/open questions: None for the push. Mac ownership still unconfirmed (Phase 2 question).
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress (revised deliverables on GitHub, awaiting ChatGPT review and user approval).
+- Next permitted action: ChatGPT review of the uploaded documents, then user review and approval. Do not mark Phase 1 Completed before that approval. No installation, development, or Phase 2 work authorised.
+
+### 25 Dec 2026, 12:49 Asia/Dhaka — ChatGPT cannot read the private repository (404); ledger re-push
+- Phase: 1
+- Work performed: User reported that ChatGPT cannot read the private repository through its GitHub integration (404). This is an access limitation, not a repository problem: the repository is private and ChatGPT's integration has no access to it (it is not a collaborator and holds no token for it); the repository, branch, commit, and files are all verified present on GitHub (see 12:47 entry). This ledger is being pushed as a separate commit so the remote copy carries the 12:47 push entry and current truthful status. No gameplay decision status was changed — all five baseline proposals remain PROPOSED — AWAITING USER APPROVAL.
+- Files/outputs created or changed: this ledger updated (this entry); to be pushed as `Phase-1/Progress-Ledger-2026-12-25.md` in a separate commit.
+- Decisions approved: None.
+- Blockers/open questions: ChatGPT review access is unresolved (see 12:49 review-access note below). Mac ownership still unconfirmed (Phase 2 question).
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress (revised deliverables on GitHub, awaiting ChatGPT review and user approval).
+- Next permitted action: Push this updated ledger; verify all four remote files against the local versions by SHA-256; provide the user a secure review-access method for ChatGPT. Do not mark Phase 1 Completed before ChatGPT review and user approval. No installation, development, or Phase 2 work authorised.
