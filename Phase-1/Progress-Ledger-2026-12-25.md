@@ -1,0 +1,144 @@
+# Progress Ledger — Pigeon Multiplayer Game
+
+**Source of truth:** `Pigeon_Game_Master_Project_Plan_v1.md` (v1.0). This ledger is the update record required by Plan §10. If this ledger and the Master Plan conflict, stop and identify the conflict — do not silently change the plan.
+
+**Last updated:** 25 December 2026, 12:43 Asia/Dhaka
+**Current phase:** Phase 1 — Game Design Document
+**Current phase status:** In Progress
+**Overall project status:** Planning
+**Last completed phase:** Phase 0 — Muse capability and environment audit (approved by the user 25 Dec 12:01)
+**Next permitted action:** User review and approval of Phase 1 deliverables. Do not mark Phase 1 Completed before the user reviews and approves them. No installation, development, or Phase 2 work is authorised yet.
+
+## Phase status table
+
+| Phase | Name | Status | Evidence / output |
+|---|---|---|---|
+| 0 | Muse capability and environment audit | Completed | `workspace/pigeon-game/Phase-0-Capability-and-Environment-Audit-2026-12-25.md` — corrected 25 Dec 11:47, approved by the user 25 Dec 12:01 |
+| 1 | Game Design Document | In Progress | `workspace/pigeon-game/GDD-v1.0.md`, `workspace/pigeon-game/GDD-Open-Decisions.md`, `workspace/pigeon-game/MVP-Scope.md` — drafted 25 Dec 12:05; second revision completed 25 Dec 12:43 (see `Pigeon_Game_Phase_1_Revision_Report.md`), awaiting user review and approval |
+| 2 | Technical architecture | Not Started | — |
+| 3 | Greybox MVP prototype | Not Started | — |
+| 4 | Pigeon character and animation | Not Started | — |
+| 5 | NPC pigeon AI | Not Started | — |
+| 6 | Online multiplayer | Not Started | — |
+| 7 | Environment and maps | Not Started | — |
+| 8 | Sound design | Not Started | — |
+| 9 | Lighting and atmosphere | Not Started | — |
+| 10 | iPhone controls and optimization | Not Started | — |
+| 11 | QA, beta, and release preparation | Not Started | — |
+
+## Confirmed design decisions
+
+- Camera: third-person movement + first-person/scope aiming.
+- All human players control pigeons.
+- NPC pigeons are AI-controlled.
+- Human targets earn positive points; NPC/innocent targets incur a penalty.
+- Development proceeds skeleton/greybox → systems/mechanics → polish.
+- One phase at a time; user approval required to advance.
+- Approved sequence: Phase 0 → Phase 1 (GDD) → Phase 2 (Technical Architecture) → Phase 3 (Greybox MVP). No installation before Phase 2.
+
+No approved game design decision was changed by the 25 Dec 11:47 corrections.
+
+## Corrected facts (25 Dec 11:47)
+
+- **Masum's PC (user-supplied, previously established):** Windows 11 Pro 25H2; AMD Ryzen 5 5600G; 32 GB RAM; MSI A520M-A PRO; Integrated Radeon graphics; HP EX900 500GB NVMe + 128GB NVMe.
+  - 32 GB RAM and NVMe storage are ample for Godot/Blender; integrated graphics only (no discrete GPU).
+- **Mac ownership and availability: unconfirmed. Do not assume Masum owns a Mac.** This is an open question for Phase 2, not a blocker for Phase 1.
+- **Phase 2-before-Phase 1 recommendation withdrawn.** The 11:45 audit's §8 proposed installing Godot/Blender before Phase 1. That is not the approved sequence and is withdrawn. Do not install Godot, Blender, export templates, or other software now.
+
+## Open decisions
+
+Record each decision here when resolved. Do not fill these in by assumption.
+- Exact match size and duration.
+- Exact aiming/elimination mechanic and tool.
+- Scoring values and penalties.
+- Respawn and match-end rules.
+- Player progression, cosmetics, and monetization.
+- Final game engine, backend, hosting, and networking model.
+- Supported iPhone models and performance targets.
+- Final art direction and map layouts.
+- Mac / Xcode access for the iOS build step (Phase 2 question; Mac ownership unconfirmed).
+
+## Blockers and risks
+
+- Phase 0 capability and environment audit is completed and corrected. User approval was given 25 Dec 12:01; Phase 1 is now In Progress.
+- Final iOS build/signing workflow has not been verified — requires macOS + Xcode (external dependency); Apple Developer Program $99/year when publishing is near.
+- Final engine/backend selection is pending — Phase 2 decision; Godot 4 + Blender + Nakama-to-evaluate is the Phase 0 recommendation only, not a decision.
+- Reference recording's detailed audio analysis could not be verified — audio exists and is loud, but speech/music were not transcribed (no local Whisper model; see Phase 0 report §2.3).
+- No GPU / no display on Muse's VM — visual work must be headless on the VM or on a machine with a GPU/display.
+- Blender and Godot are not installed on the current VM (VM replacement wiped system packages on 24→25 Dec); re-install is a Phase 2 step, not a Phase 0/1 step.
+- **GitHub push blocked, 25 Dec 12:26:** creating repository `pigeon-game-docs` via the Muse GitHub App returned 403 "Resource not accessible by integration" (POST https://api.github.com/user/repos, account emo412). No repository was created and nothing was pushed. **Resolved 25 Dec 12:44–12:45:** the user created the empty private repository `https://github.com/emo412/pigeon-game-docs` on github.com; the Muse GitHub App connection was verified (authenticated as emo412; repo resolves, returns "409 Git Repository is empty"; default branch `main`, no branch exists yet). Read access verified; write access to be proven by the first push, as authorised by the user 12:46. This was a delivery block, not a design block.
+
+## Session log
+
+### 25 Dec 2026, 11:45 Asia/Dhaka — Phase 0 audit (first version)
+- Phase: 0
+- Work performed: Read Master Project Plan v1.0 in full; audited VM (Ubuntu 24.04.5, 4 vCPUs, 7.8 GB RAM, 146 GB free, no GPU/display); inventoried installed tools and versions; verified network egress by HEAD only; inspected reference video directly (9.4 MB, 38.87 s, HEVC 720×1558 30 fps, AAC stereo) and extracted 39 frames to /tmp for inspection; ran FFmpeg loudness/silence analysis; searched Godot iOS export and Apple Developer Program sources.
+- Files/outputs created: `workspace/pigeon-game/Phase-0-Capability-and-Environment-Audit-2026-12-25.md` (first version).
+- Tests/evidence: Command output recorded in the report's Evidence log. No software installed, no file downloaded, no game project created.
+- Decisions approved: None.
+- Blockers/open questions: PC specs stated as unknown (incorrect — corrected 11:47); Mac ownership unknown.
+- Status after session: Phase 0 — Waiting for Approval.
+- Next permitted action: User review of Phase 0.
+
+### 25 Dec 2026, 11:47 Asia/Dhaka — Phase 0 review corrections
+- Phase: 0
+- Work performed: Applied the user's three required corrections — (1) PC specs corrected to Windows 11 Pro 25H2 / Ryzen 5 5600G / 32 GB / MSI A520M-A PRO / Integrated Radeon / HP EX900 500GB + 128GB NVMe, in the Phase 0 report §§4.1, 4.3, 5, 6.1; (2) Phase 2-before-Phase 1 recommendation withdrawn, §8 replaced with the corrected sequence and proposed Phase 1 scope; (3) this Progress Ledger created/updated with Phase 0 Waiting for Approval, Phase 1 Not Started, next permitted action as above. Original audit findings preserved.
+- Files/outputs created or changed: `workspace/pigeon-game/Phase-0-Capability-and-Environment-Audit-2026-12-25.md` (corrected); `workspace/pigeon-game/Progress-Ledger-2026-12-25.md` (created); `~/MEMORY.md` and `~/USER.md` PC-spec lines corrected to match.
+- Tests/evidence: No installation, download, or development performed. No tool versions re-checked (no change to the VM since 11:45).
+- Decisions approved: None — approval of Phase 0 is still pending.
+- Blockers/open questions: Mac ownership/availability remains unconfirmed (Phase 2 question).
+- Status after session: Phase 0 — Waiting for Approval; Phase 1 — Not Started.
+- Next permitted action: User approval of Phase 0, followed by Phase 1 GDD — only on explicit authorisation.
+
+### 25 Dec 2026, 12:01 Asia/Dhaka — Phase 0 approved; Phase 1 authorised
+- Phase: 0 → 1
+- Work performed: User formally approved Phase 0 and authorised Phase 1 (GDD) at 12:01. User confirmed the five baseline rules are acceptable as design proposals only, none user-approved yet.
+- Decisions approved: Phase 0 — Completed. Phase 1 — authorised to begin.
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress.
+- Next permitted action: Draft Phase 1 deliverables for user review.
+
+### 25 Dec 2026, 12:05 Asia/Dhaka — Phase 1 GDD drafted (awaiting user review)
+- Phase: 1
+- Work performed: Drafted GDD in three parts (A–D, E–H, I–O) via three drafting agents, then assembled into `GDD-v1.0.md` (1,735 lines, 650 occurrences of the PROPOSED label). Created `GDD-Open-Decisions.md` (OD-01–OD-15) and `MVP-Scope.md` (35 features classified). Applied the user's labelling rule: all five baselines (4–8 players, 5:00 matches, +100 correct, −50 NPC, Seedshot) labelled PROPOSED — AWAITING USER APPROVAL throughout all three documents.
+- Files/outputs created or changed: `workspace/pigeon-game/GDD-v1.0.md`; `workspace/pigeon-game/GDD-Open-Decisions.md`; `workspace/pigeon-game/MVP-Scope.md`; `workspace/pigeon-game/drafts/gdd-part1-A-D.md`, `gdd-part2-E-H.md`, `gdd-part3-I-O.md` (working drafts, retained); this ledger updated (Phase 0 Completed, Phase 1 In Progress).
+- Tests/evidence: Cross-document consistency check run before assembly — all canonical numbers verified identical across parts (players 4/6/8, NPCs 24/30/36, 5:00 / 300, +100/−50/streak +25, Seedshot 8s/30m/2.5x/0.6s, walk 2.2 / run 3.8 / flight 7 m/s, respawn 5s / grace 3s, Rooftop Row 70m × 50m). Two contradictions found in Part 1 summaries and fixed to match Part 2 §F (hipfire allowed with 8° spread; movement while scoped 1.0 m/s, not stationary) — see GDD reconciliation log. No baseline presented as approved; no engine/backend/hosting selected.
+- Decisions approved: None in this session — all GDD proposals await user approval.
+- Blockers/open questions: 27 open decisions (OD-01–OD-27) need user approval/change/deferral; Mac ownership still unconfirmed (Phase 2 question).
+- **Correction to the 12:05 entry (25 Dec 12:43):** the entry's claim "all canonical numbers verified identical across parts" is withdrawn. The second review (12:24) and three read-only audits (12:26–12:29) found contradictions spanning Parts 1/2/3 and the companion documents that the assembly check did not catch (scoped movement, kill feed, disconnect, lobby, XP, cosmetics, Listen, drinking, orientation, NPC ratios, OD cross-references, MVP inventory, phase scope). All were corrected in the second revision; see `Pigeon_Game_Phase_1_Revision_Report.md`.
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress (awaiting user review and approval of deliverables).
+- Next permitted action: User review and approval of Phase 1 deliverables. Do not mark Phase 1 Completed before that approval. No installation, development, or Phase 2 work authorised.
+- **Incident note, 25 Dec 12:06 — Blender reappeared on the VM without any Phase 1 action.** During QC, `command -v blender` returned `/usr/bin/blender` (Blender 4.0.2), although it was absent at the 11:44 Phase 0 audit and at the 11:48 correction check. Evidence: `/var/log/apt/history.log` shows an install starting 06:05:48 UTC (12:05:48 +06) run by the runtime's own `os-intent replay` process (PID 801, "preflight-opportunistic: os-intent replay: installed $pkg"), which restores packages recorded as installed before a VM replacement — Blender 4.0.2 had been installed on 24 Dec. No Phase 1 instruction, agent, or command installed it; it was not used for any Phase 1 work, no Blender file was created or opened, and no Godot or game project exists. It is recorded here so the record stays honest: Blender's presence on this VM is a runtime replay artifact, not a Phase 1 or Phase 2 installation, and it must not be treated as authorisation to use it or to start Phase 2.
+
+### 25 Dec 2026, 12:24 Asia/Dhaka — Second review: verdict CHANGES REQUIRED
+- Phase: 1
+- Work performed: User reviewed the first-draft deliverables and returned verdict CHANGES REQUIRED. The Canonical Numbers section was a useful improvement, but contradictory descriptions remained elsewhere in the GDD. Required: revise all four deliverables — 10 mandatory corrections (scoped movement, kill feed, disconnect, lobby, XP, cosmetics, Listen, drinking, orientation, NPC ratios); Open Decisions cross-reference audit with missing decisions and block-vs-defer classification; MVP scope reconciliation (32 vs 35 feature discrepancy); and 7 global audits (numerical, gameplay-rule, control-to-mechanic, OD cross-reference, MVP inventory, phase-scope, label). Restrictions unchanged: documentation only; no installations, downloads, coding, or Phase 2 work; all five baseline proposals remain PROPOSED — AWAITING USER APPROVAL.
+- Decisions approved: None.
+- Status after session: Phase 1 — In Progress (second revision required).
+- Next permitted action: Complete the second revision, then user review and approval of the revised deliverables.
+
+### 25 Dec 2026, 12:26 Asia/Dhaka — GitHub push attempt (blocked, 403)
+- Phase: 1
+- Work performed: On the user's instruction, attempted to create a new private GitHub repository `pigeon-game-docs` and push the four latest Phase 1 documents under `Phase-1/`. GitHub connector verified connected as emo412; repository search found no existing `pigeon-game-docs`. `create_repository` failed with 403 "Resource not accessible by integration" (POST https://api.github.com/user/repos). No repository was created, nothing was pushed, no staging directory or commit was created. The user was told the remedy: create the empty private repository on github.com and select it for the Muse GitHub App, then the push will be retried.
+- Files/outputs created or changed: None.
+- Decisions approved: None.
+- Blockers/open questions: GitHub App cannot create repositories on this account — user action required (see Blockers and risks).
+- Status after session: Phase 1 — In Progress.
+
+### 25 Dec 2026, 12:34–12:43 Asia/Dhaka — Phase 1 second revision (completed, awaiting user review)
+- Phase: 1
+- Work performed: Three read-only audit agents (12:26–12:29) audited all four deliverables (numerical/gameplay/controls; OD cross-references/MVP inventory/phase scope; plus the first two audits' findings). Applied all findings to the four documents via verified text replacements and section rewrites: the 10 mandatory corrections; 12 further contradictions (scope timing, score floor, peck/perch bands, scoreboard, leaver ranking, death-cam, grace-fire, spawn points 6→8, tie-break wording, terminology, control naming, label misuses); §O.6 cross-references corrected (8/8 were wrong) and 12 new open decisions added (OD-16–OD-27, total 27); GDD §N.2 and MVP-Scope.md rebuilt from one identical 37-row inventory (36 MVP + 1 post-MVP); Phase 3 placeholder subsets defined (12 animation states, 5-state greybox NPC). Ran the 7 global audits on the revised documents — all passed (numerical, gameplay-rule, control-to-mechanic, OD cross-reference, MVP inventory 37 vs 37 with zero diffs, phase-scope, label). Wrote `Pigeon_Game_Phase_1_Revision_Report.md` and re-packaged `Pigeon_Game_Phase_1_Review.zip` with the Revision 2 files.
+- Files/outputs created or changed: `workspace/pigeon-game/GDD-v1.0.md` (1,808 lines, sha256 099aff2f2639951c534020b8efeea9b59db52850f417d256f4b1cfe7fc6992f1); `workspace/pigeon-game/GDD-Open-Decisions.md` (426 lines, sha256 2f459e7a6cbdb3eff3ff4a46724f10922b530ddae30355f6235670b077bff6b8); `workspace/pigeon-game/MVP-Scope.md` (125 lines, sha256 569beeaccb31a564707fef1112f4487ebad246c8a1e5734b5cbcfdd2fcec406b); `workspace/pigeon-game/Pigeon_Game_Phase_1_Revision_Report.md` (created); `workspace/pigeon-game/Pigeon_Game_Phase_1_Review.zip` (re-packaged); this ledger updated.
+- Tests/evidence: 7 global audits run by grep and mechanical comparison on the revised files (see revision report §5 for counts). No installation, download, coding, or Phase 2 work performed. No baseline presented as approved.
+- Decisions approved: None in this session — all GDD proposals and all 27 open decisions await user approval.
+- Blockers/open questions: GitHub push still blocked (403) pending the user creating the repository; Mac ownership still unconfirmed (Phase 2 question).
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress (revised deliverables awaiting user review and approval).
+- Next permitted action: User review and approval of the revised Phase 1 deliverables. Do not mark Phase 1 Completed before that approval. No installation, development, or Phase 2 work authorised.
+
+### 25 Dec 2026, 12:46–12:47 Asia/Dhaka — Final verification; push authorised
+- Phase: 1
+- Work performed: On the user's authorisation (12:46), re-ran the global consistency check on the Revision 2 documents before pushing: all OD- references in the GDD resolve to real OD-01–OD-27 headings; MVP inventory is 37 rows in both GDD §N.2 and MVP-Scope.md with zero diffs in numbers, names, or classifications; no stale rule remains in force (0.2s scope-in: 0 in rules; 10s disconnect: 0; 60s queue: 0 as a rule; 6 spawn points: 0; constant-ratio claims: 0; kill feed as MVP behaviour: 0; "APPROVED …" misuses: 0). The four remaining grep hits were checked individually and are clean: "0.2s" survives only in the Revision 2 log (historical) and as the Seedshot audio charge-up time (§K.2), not scope-in; "spectator rejoin" survives only as negations and in the log of the deleted rule; "10 XP per correct" survives only in §M.3's note recording the deleted second XP system; the one "Phase 3 production animation" hit explicitly states Phase 3 does NOT deliver production animation. All five baseline proposals remain PROPOSED — AWAITING USER APPROVAL (GDD 638, Open Decisions 29, MVP-Scope 31, Ledger 2 occurrences).
+- Files/outputs created or changed: this ledger updated (this entry).
+- Decisions approved: None — the user authorised the push only; Phase 1 remains In Progress pending ChatGPT review and user approval.
+- Blockers/open questions: None for the push; GitHub connection verified 12:45.
+- Status after session: Phase 1 — In Progress; documents verified and ready to push.
+- Next permitted action: Push the four revised documents to `emo412/pigeon-game-docs`, branch `main`, under `Phase-1/`, in one commit; verify the commit and read the uploaded files back.
