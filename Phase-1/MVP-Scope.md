@@ -1,7 +1,7 @@
 # MVP Scope — Pigeon Multiplayer Game
 
 **Document:** `MVP-Scope.md`
-**Date:** 25 December 2026 (Revision 2)
+**Date:** 25 December 2026 (Revision 3)
 **Phase:** Phase 1 — Game Design Document (In Progress — awaiting user review and approval)
 **Companion documents:** `GDD-v1.0.md` (complete design, §N.2), `GDD-Open-Decisions.md` (decisions OD-01–OD-27)
 **Source of truth:** `Pigeon_Game_Master_Project_Plan_v1.md` (v1.0)
@@ -27,7 +27,7 @@ Every feature carrying a proposed number is labelled **PROPOSED — AWAITING USE
 |---|---|---|
 | 1 | Third-person pigeon movement — walk 2.2 / scurry 3.8 m/s at full joystick deflection — PROPOSED — AWAITING USER APPROVAL | APPROVED camera: third-person during movement. Left virtual joystick (§J.5) |
 | 2 | First-person/scope aiming (2.5x — PROPOSED — AWAITING USER APPROVAL) | APPROVED camera: first-person/scope while aiming. Hold Aim, drag to look (§J.5); movement capped at 1.0 m/s while scoped (§F.2.4) |
-| 3 | Flight: takeoff via Fly button after 1s run-up (or instant from perch), hold-to-fly, release-to-glide/land (7 m/s, 6s stamina — PROPOSED — AWAITING USER APPROVAL) | Fly button only — no double-tap joystick takeoff (§J.5) |
+| 3 | Flight: takeoff via Fly button after 1s run-up (or instant from perch), hold-to-fly, release-to-glide/land (7 m/s, 6s stamina — PROPOSED — AWAITING USER APPROVAL) | Fly button only — no double-tap joystick takeoff (§J.5). One canonical state machine in GDD §E.3 (transitions 1–11) |
 | 4 | Perching (12+ perch points — PROPOSED — AWAITING USER APPROVAL) | Perch state, look-around (§I.5, §K.2) |
 | 5 | Peck interaction near seed piles (context Peck button; tap = one peck, repeated taps chain into a 2–6s / 3–8-peck bout) | The blending action (§J.5). No points, no cooldown |
 | 6 | Correct elimination +100 — PROPOSED — AWAITING USER APPROVAL | Score shown top-centre (§J.4) |
@@ -39,8 +39,8 @@ Every feature carrying a proposed number is labelled **PROPOSED — AWAITING USE
 | 12 | NPC reactions: scatter on elimination, alarm coo | §G.5 |
 | 13 | MVP map "Rooftop Row" (70m × 50m, 3 rooftops + street, 8 spawns, 4 seed piles, 3 water points, 12+ perches — PROPOSED — AWAITING USER APPROVAL) | Map name, size, and counts are PROPOSED — AWAITING USER APPROVAL. Greybox first (Phase 3) (§I) |
 | 14 | Sightline rule (no sightline > 30m — PROPOSED — AWAITING USER APPROVAL) + cover every 8–10m — PROPOSED — AWAITING USER APPROVAL + map boundaries (invisible walls + parapets, auto-glide back, no fall damage in MVP) | Checked in the greybox (§I.4, §I.8) |
-| 15 | Touch controls: joystick, camera drag, Aim, Seedshot button, Fly button, Peck / Drink / Listen context buttons, Pause button | §J.5. One name per control (§J.1) |
-| 16 | HUD: score top-centre, timer top-right, cooldown radial near Aim, streak indicator, Listen cooldown | Layout per §J.4. No minimap, no elimination feed in the MVP |
+| 15 | Touch controls: joystick, camera drag, Aim, Seedshot button, Fly button, Peck / Drink context buttons, Pause button | §J.5. One name per control (§J.1). Listen is online-only (row 24) — no LISTEN button in the prototype HUD |
+| 16 | HUD: score top-centre, timer top-right, cooldown radial near Aim, streak indicator | Layout per §J.4. No minimap, no elimination feed in the MVP. The Listen cooldown display belongs to the online HUD (row 24) |
 | 17 | Main menu + How to Play (3 screens) | §J.2 |
 | 18 | Pigeon model + 12 placeholder animation states (Idle, Walk, Scurry, Turn, Peck, Takeoff, Flap, Glide, Land, Perch idle, Hit, Eliminated) | Greybox placeholders first (Phase 3); finished model + 4 further states (Drink, Scatter, Scope/Aim, Rest) in Phase 4 (§E.7). All original or properly licensed (§K.6) |
 
@@ -53,7 +53,7 @@ Every feature carrying a proposed number is labelled **PROPOSED — AWAITING USE
 | 21 | Human players 4–8 (min 4, recommended 6, max 8 — PROPOSED — AWAITING USER APPROVAL) | The 4–8 player count is PROPOSED — AWAITING USER APPROVAL. Prototype may use 1 human + NPCs |
 | 22 | NPC counts 24/30/36 — PROPOSED — AWAITING USER APPROVAL + NPC replacement (eliminated NPC replaced after ~10s, capped at starting count) | §C.1, §G.8 |
 | 23 | NPC behavioural variation (personality seeds, ±20% jitter, deliberate imperfections) | §G.7; the 10-second test is the Phase 5 gate |
-| 24 | Listen cue (LISTEN button, hold max 3s, 5s cooldown, direction-only arc toward the nearest cooing bird) — PROPOSED — AWAITING USER APPROVAL | §D.5, §J.4/§J.5 |
+| 24 | Listen cue (LISTEN button, hold max 3s, 5s cooldown, direction-only arc toward the nearest cooing bird) — PROPOSED — AWAITING USER APPROVAL | §D.5, §J.4/§J.5. Online only — the LISTEN button and its cooldown radial appear in the online HUD, not the prototype HUD (rows 15–16) |
 | 25 | Scope glint (0.5s on scope-in — PROPOSED — AWAITING USER APPROVAL) | §F.7 |
 | 26 | Matchmaking lobby (queue, 30s countdown, one 30s extension, cancel if <4, no Ready button) | §C.2, §J.3; no bot backfill |
 | 27 | Online match creation + joining | Design requirement; implementation Phase 2/6 |

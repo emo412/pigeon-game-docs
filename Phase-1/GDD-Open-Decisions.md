@@ -1,7 +1,7 @@
 # GDD — Open Decisions Requiring User Approval
 
 **Document:** `GDD-Open-Decisions.md`
-**Date:** 25 December 2026
+**Date:** 25 December 2026 (Revision 3)
 **Phase:** Phase 1 — Game Design Document (In Progress — awaiting user review and approval)
 **Source of truth:** `Pigeon_Game_Master_Project_Plan_v1.md` (v1.0); companion document `GDD-v1.0.md`
 **Status:** None of the decisions below is approved. Every one is a proposal for the user to approve, change, or reject. Approving the GDD means approving, changing, or explicitly deferring each decision here — silence on a decision does not approve it.
@@ -344,7 +344,7 @@
 ## OD-23 — Listen: inclusion and placement (added in Revision 2)
 
 **Question:** Is Listen in the MVP, and where is its control?
-**GDD proposal (GDD §D.5):** Yes — LISTEN button on the left edge above the joystick; hold max 3s, 5s cooldown, direction-only arc toward the nearest cooing bird; ground/perched only — **PROPOSED — AWAITING USER APPROVAL**
+**GDD proposal (GDD §D.5):** Yes — LISTEN button on the left edge above the joystick; hold max 3s, 5s cooldown, direction-only arc toward the nearest cooing bird; ground/perched only — **PROPOSED — AWAITING USER APPROVAL**. **Online version only (§N.2 row 24) — no LISTEN button in the prototype HUD.**
 **Options:**
 | Option | Rationale | Downside |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 **Source of truth:** `Pigeon_Game_Master_Project_Plan_v1.md` (v1.0). This ledger is the update record required by Plan §10. If this ledger and the Master Plan conflict, stop and identify the conflict — do not silently change the plan.
 
-**Last updated:** 25 December 2026, 12:43 Asia/Dhaka
+**Last updated:** 25 December 2026, 12:58 Asia/Dhaka
 **Current phase:** Phase 1 — Game Design Document
 **Current phase status:** In Progress
 **Overall project status:** Planning
@@ -14,7 +14,7 @@
 | Phase | Name | Status | Evidence / output |
 |---|---|---|---|
 | 0 | Muse capability and environment audit | Completed | `workspace/pigeon-game/Phase-0-Capability-and-Environment-Audit-2026-12-25.md` — corrected 25 Dec 11:47, approved by the user 25 Dec 12:01 |
-| 1 | Game Design Document | In Progress | `workspace/pigeon-game/GDD-v1.0.md`, `workspace/pigeon-game/GDD-Open-Decisions.md`, `workspace/pigeon-game/MVP-Scope.md` — drafted 25 Dec 12:05; second revision completed 25 Dec 12:43 (see `Pigeon_Game_Phase_1_Revision_Report.md`), awaiting user review and approval |
+| 1 | Game Design Document | In Progress | `workspace/pigeon-game/GDD-v1.0.md`, `workspace/pigeon-game/GDD-Open-Decisions.md`, `workspace/pigeon-game/MVP-Scope.md` — drafted 25 Dec 12:05; second revision completed 25 Dec 12:43 (see `Pigeon_Game_Phase_1_Revision_Report.md`); third revision completed 25 Dec 12:58 (ChatGPT review findings: flight/glide state machine, random-target probabilities, Listen classification, ledger accuracy), awaiting ChatGPT re-review and user approval |
 | 2 | Technical architecture | Not Started | — |
 | 3 | Greybox MVP prototype | Not Started | — |
 | 4 | Pigeon character and animation | Not Started | — |
@@ -66,7 +66,9 @@ Record each decision here when resolved. Do not fill these in by assumption.
 - Reference recording's detailed audio analysis could not be verified — audio exists and is loud, but speech/music were not transcribed (no local Whisper model; see Phase 0 report §2.3).
 - No GPU / no display on Muse's VM — visual work must be headless on the VM or on a machine with a GPU/display.
 - Blender and Godot are not installed on the current VM (VM replacement wiped system packages on 24→25 Dec); re-install is a Phase 2 step, not a Phase 0/1 step.
-- **GitHub push blocked, 25 Dec 12:26:** creating repository `pigeon-game-docs` via the Muse GitHub App returned 403 "Resource not accessible by integration" (POST https://api.github.com/user/repos, account emo412). No repository was created and nothing was pushed. **Resolved 25 Dec 12:44–12:45:** the user created the empty private repository `https://github.com/emo412/pigeon-game-docs` on github.com; the Muse GitHub App connection was verified (authenticated as emo412; repo resolves, returns "409 Git Repository is empty"; default branch `main`, no branch exists yet). Read access verified; write access to be proven by the first push, as authorised by the user 12:46. This was a delivery block, not a design block.
+- **GitHub repository: `https://github.com/emo412/pigeon-game-docs`, branch `main`, PUBLIC.** Created by the user 25 Dec 12:44 as a private repository; the Muse GitHub App connection was verified 12:45 (authenticated as emo412; repo resolves, returns "409 Git Repository is empty"). First push 25 Dec 12:47 (commit 9e273b123777115c95dcdf9d537be4fe36e698cc, four Revision 2 files under `Phase-1/`); ledger re-push 25 Dec 12:52 (commit 15a8c1aa3922884bd91ef5ece9aff8ee2c53e83d). **Visibility changed to public by the user 25 Dec 12:52** (verified by an anonymous read of the repository page, which returned the full page). The provider created an empty README.md in a preceding "Initial commit" (9556077156f771ab6fb193209761639ca6d78f88) during initialisation; it is a 0-byte file at the repository root and was not selected by Muse.
+- **ChatGPT 404 blocker — RESOLVED 25 Dec 12:52.** ChatGPT could not read the repository through its GitHub integration (404) while the repository was private. Making the repository public resolved it; the repository is now readable without authentication. This was an access limitation, not a repository problem.
+- **Current review verdict: CHANGES REQUIRED (ChatGPT review, 25 Dec 12:56).** ChatGPT reviewed all four Phase 1 documents on GitHub and returned four findings (flight/glide state-machine contradiction; random-target probability mathematics; Listen phase classification; ledger accuracy). All four were corrected in the third revision (25 Dec 12:58). Phase 1 remains In Progress pending ChatGPT's next review and user approval.
 
 ## Session log
 
@@ -160,3 +162,30 @@ Record each decision here when resolved. Do not fill these in by assumption.
 - Blockers/open questions: ChatGPT review access is unresolved (see 12:49 review-access note below). Mac ownership still unconfirmed (Phase 2 question).
 - Status after session: Phase 0 — Completed; Phase 1 — In Progress (revised deliverables on GitHub, awaiting ChatGPT review and user approval).
 - Next permitted action: Push this updated ledger; verify all four remote files against the local versions by SHA-256; provide the user a secure review-access method for ChatGPT. Do not mark Phase 1 Completed before ChatGPT review and user approval. No installation, development, or Phase 2 work authorised.
+
+### 25 Dec 2026, 12:52 Asia/Dhaka — Ledger re-push verified; repository now public
+- Phase: 1
+- Work performed: The updated ledger was pushed as a separate commit (15a8c1aa3922884bd91ef5ece9aff8ee2c53e83d, "Phase 1: update Progress Ledger with 12:47 push entry, ChatGPT access note and current status"). Head SHA was verified against the recorded 9e273b12 before pushing. After the push, all four remote files were read back from GitHub and verified against the authoritative local versions by SHA-256 — all four MATCH (GDD 099aff2f…, Open Decisions 2f459e7a…, MVP-Scope 569beeac…, Ledger a6eaef44…). Sync record updated with the second entry. The user then set the repository visibility to public; verified 12:52 by an anonymous read of https://github.com/emo412/pigeon-game-docs, which returned the full repository page (Phase-1/ folder, README.md, 3 commits). The earlier ChatGPT 404 was because the repository was private; as a public repository it is readable through GitHub integrations without authentication. The GitHub copy of this ledger does not contain this entry (it can only be written after the push); the local ledger is the authoritative record and this entry will travel with the next push. No gameplay decision status was changed.
+- Files/outputs created or changed: `Phase-1/Progress-Ledger-2026-12-25.md` (on GitHub, branch `main`, commit 15a8c1aa); local sync record `workspace/pigeon-game/github-push.muse-github-snapshot-sync.json` (2 entries); this ledger updated (this entry).
+- Decisions approved: None.
+- Blockers/open questions: None for access — the repository is public and readable. Mac ownership still unconfirmed (Phase 2 question).
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress (revised deliverables on GitHub, public, awaiting ChatGPT review and user approval).
+- Next permitted action: ChatGPT review of the uploaded documents, then user review and approval. Do not mark Phase 1 Completed before that approval. No installation, development, or Phase 2 work authorised.
+
+### 25 Dec 2026, 12:56 Asia/Dhaka — ChatGPT review of all four documents: verdict CHANGES REQUIRED
+- Phase: 1
+- Work performed: ChatGPT completed its GitHub review of all four Phase 1 documents (now readable because the repository is public) and returned verdict CHANGES REQUIRED, with four findings: (1) flight/glide state-machine contradiction — critical (§E.3 vs §J.5 gave the Fly button opposite meanings); (2) random-target probability mathematics — the GDD used the human share of the whole flock as the random-hit probability, wrongly including the shooter's own pigeon; (3) Listen phase classification — online in row 24 but also in prototype rows 15–16; (4) ledger accuracy (timestamp, visibility/access status, stale 404 blocker, commit history, verdict, phase status). No gameplay proposal was approved or changed in status by this review.
+- Decisions approved: None.
+- Blockers/open questions: The four findings require a third revision before approval. Mac ownership still unconfirmed (Phase 2 question).
+- Status after session: Phase 1 — In Progress (third revision required).
+- Next permitted action: Complete the third revision, push all four corrected files in one commit, verify by SHA-256, then wait for ChatGPT's next review and user approval.
+
+### 25 Dec 2026, 12:58 Asia/Dhaka — Phase 1 third revision (completed, awaiting re-review)
+- Phase: 1
+- Work performed: Applied all four ChatGPT findings. (1) Flight/glide: one canonical state machine now governs (§E.3, transitions 1–11) — press Fly to take off (1 s run-up on ground, instant from perch), hold Fly = powered flight, release Fly = glide, re-press mid-glide = resume flapping while stamina remains, stamina empty → glide automatically whatever the button does, holding with empty stamina has no effect, landing automatic (range + shallow angle, 0.5 s recovery), out-of-bounds → auto-glide as a separate non-steerable recovery state. Fixed in §§E.3, J.5, I.8, the canonical Movement row, and §N.2 row 3 / MVP-Scope row 3 notes. No flight numbers changed (7 m/s, 6 s stamina, 4 s recharge). (2) Probabilities: corrected to the targetable population (all birds minus the shooter) — 3/27 = 11.11%, 5/35 = 14.29%, 7/43 = 16.28%; expected values −33.33 / −28.57 / −25.58 points per random shot at +100/−50. The (A) flock-share vs (B) random-target-probability distinction is defined in §C.1 and used correctly in §F.2.8 and §F.2.10. Scoring values unchanged. (3) Listen: resolved as online-only — removed from §N.2 rows 15–16 and MVP-Scope rows 15–16; §D.5, §J.4, §J.5, and OD-23 now state the LISTEN button appears in the online HUD only. Phase 3 scope is not expanded. (4) Ledger: this entry and the 12:56 entry; timestamp, visibility (public, verified 12:52), 404 resolution, and commit history corrected. Final verification: re-read the changed sections and both short documents in full; global searches for conflicting flight/glide descriptions; probabilities and EVs recalculated by script; §N.2 vs MVP-Scope compared row by row (37 vs 37, zero diffs); all OD- references rechecked against OD-01–OD-27; all five baseline proposals rechecked as PROPOSED — AWAITING USER APPROVAL; global contradiction audit run (see revision notes in the GDD log).
+- Files/outputs created or changed: `workspace/pigeon-game/GDD-v1.0.md`; `workspace/pigeon-game/GDD-Open-Decisions.md`; `workspace/pigeon-game/MVP-Scope.md`; this ledger; `workspace/pigeon-game/rev3-fix.py` (fix script, with pre-revision backups at `/tmp/GDD-v1.0-rev2.bak`, `/tmp/GDD-OD-rev2.bak`, `/tmp/MS-rev2.bak`).
+- Tests/evidence: Fix script asserted each replacement matched exactly once (27 GDD + 1 OD + 4 MS replacements, all passed). Verification audits run by grep and mechanical comparison on the revised files. No installation, download, coding, or Phase 2 work performed. No baseline presented as approved.
+- Decisions approved: None in this session — all GDD proposals and all 27 open decisions await user approval.
+- Blockers/open questions: None for the push. Mac ownership still unconfirmed (Phase 2 question).
+- Status after session: Phase 0 — Completed; Phase 1 — In Progress (revised deliverables awaiting ChatGPT re-review and user approval).
+- Next permitted action: Push the four corrected files to `emo412/pigeon-game-docs`, branch `main`, under `Phase-1/`, in one commit; verify the commit and read the uploaded files back by SHA-256. Then wait for ChatGPT's next review and user approval. Do not mark Phase 1 Completed before that approval. No installation, development, or Phase 2 work authorised.
