@@ -1,10 +1,10 @@
 # Architecture Decision Records — Pigeon Multiplayer Game
 
 **Document:** `Architecture-Decision-Records.md`
-**Date:** 25 December 2026 (Phase 2)
-**Phase:** Phase 2 — Technical Architecture (In Progress — awaiting ChatGPT review and user approval)
-**Companion document:** `Technical-Architecture-v1.0.md`
-**Status:** All records below are **PROPOSED** until the user approves Phase 2. None is a final decision yet.
+**Date:** 25 December 2026 (Phase 2) — Revision 2.3 prepared 25 December 2026 (LOCAL ONLY — NOT YET PUSHED — awaiting user approval)
+**Phase:** Phase 2 — Technical Architecture (In Progress — awaiting user approval of Revision 2.3)
+**Companion document:** `Technical-Architecture-v1.0.md` (v1.3, Revision 2.3)
+**Status:** All records below are **PROPOSED** until the user approves Phase 2. None is a final decision yet. Revision 2.1 changes ADR-01 (Godot 4.8.x), ADR-08 (DigitalOcean Singapore primary), and ADR-09 (Codemagic single job), and adds consequences to ADR-03, ADR-04, ADR-05, and ADR-13. Revision 2.2 corrects the token-issuer contradiction (ADR-04, ADR-13: Nakama is the sole token issuer), the ENet threat-model error (ADR-05, ADR-13: tokens do not prevent impersonation), and marks the Linux export verification explicitly optional (ADR-09). Revision 2.3 changes no ADR record's decision; it specifies the token-secret provisioning and the results-acknowledgement protocol in the architecture document (§5.2, §4.5).
 
 ## How to read this document
 
@@ -12,13 +12,13 @@ Each record follows the same shape: **Context** (the problem and the constraints
 
 ---
 
-## ADR-01 — Game engine: Godot 4.7.x with GDScript
+## ADR-01 — Game engine: Godot 4.8.x with GDScript
 
 **Status:** PROPOSED
 
 **Context:** The game is iPhone-first, 3D, online multiplayer, built by a solo developer on a Linux VM with no GPU or display, with a Windows PC (integrated graphics) and an iPhone 12 Pro for testing. The Master Plan names Godot 4 as the candidate and requires server authority. The engine must run headless on the VM, export an iOS build path, and stay free.
 
-**Decision:** Use **Godot 4.7.x (latest stable at Phase 3 setup; 4.7.2 was latest stable checked 25 Dec 2026) with GDScript**. Pin the exact patch version at setup; upgrade only between phases.
+**Decision:** Use **Godot 4.8.x (latest stable at Phase 3 setup; 4.8 stable released 10 December 2026 — Godot's official release page; check for a 4.8.1 maintenance release at setup and pin the latest 4.8 patch) with GDScript**. Pin the exact patch version at setup; upgrade only between phases. **Correction to v1.0:** v1.0 recommended 4.7.x on the claim that 4.8 was in beta. That was wrong — 4.8 went stable on 10 December 2026. Compatibility was checked before recommending the pin (official "Upgrading from Godot 4.7 to Godot 4.8" migration guide, 25 Dec 2026): for a new GDScript project the move is safe — the guide says "For most games and apps made with 4.7 it should be relatively safe to migrate to 4.8." The GDScript-relevant breaking changes are `Image.compress()` swapping `astc_format` for `profile`, `Node3D._enter_world()` / `_exit_world()` removed, no nested-class inheritance, and string-literal comments warning; C# needs .NET 10 (not applicable).
 
 **Alternatives considered:**
 - Godot 4 + C# — rejected: iOS export is experimental and requires macOS to export, removing the headless-export shortcut (§10 of the architecture doc).
@@ -60,7 +60,7 @@ Each record follows the same shape: **Context** (the problem and the constraints
 - PlayFab / Firebase — rejected: managed BaaS with per-use pricing and a heavier integration for a solo developer; no Godot-first fit.
 - No backend (pure peer-to-peer) — rejected: violates the Master Plan's server-authority requirement.
 
-**Consequences:** $0 licence cost; full control; the team (one developer + Muse) runs upgrades, backups, and monitoring. Nakama does **not** run the match simulation (see ADR-04).
+**Consequences:** $0 licence cost; full control; the team (one developer + Muse) runs upgrades, backups, and monitoring. Nakama does **not** run the match simulation (see ADR-04). **Nakama-side code is written in Go** — the Go runtime is required for the FleetManager pattern the allocator uses (see ADR-04 and architecture §4.5).
 
 ---
 
@@ -77,7 +77,7 @@ Each record follows the same shape: **Context** (the problem and the constraints
 - Listen server (a player's client hosts) — rejected: the host controls the simulation; fails the server-authority requirement and the anti-cheat posture.
 - Deterministic lockstep (all clients simulate from a seed) — rejected: one desync breaks the match; fragile on mobile networks.
 
-**Consequences:** Game logic is written once; Godot physics/navigation are shared between client and server; the cost is a small allocator service (§4.4 of the architecture doc) and two services to operate instead of one.
+**Consequences:** Game logic is written once; Godot physics/navigation are shared between client and server; the cost is a small allocator HTTP service (§4.4/§4.5 of the architecture doc) and two services to operate instead of one. The matchmaker matched hook (Go runtime code) calls the allocator over HTTP for allocation only, mints the match tokens itself, and notifies players with the address, port, and token; Nakama has no built-in call to an external allocator. **Correction to Revision 2.1:** the allocator never mints, returns, or sees tokens — Nakama is the sole token issuer (architecture §5.2).
 
 ---
 
@@ -94,7 +94,7 @@ Each record follows the same shape: **Context** (the problem and the constraints
 - WebRTC — rejected: more setup (signalling, ICE) for no MVP benefit.
 - Custom UDP protocol — rejected: re-implementing what ENet already does.
 
-**Consequences:** No extra library; reliable + unreliable channels in one peer; ENet is proven in Godot multiplayer. NAT traversal beyond direct connections is a later concern (clients connect to a public VPS, not to each other).
+**Consequences:** No extra library; reliable + unreliable channels in one peer; ENet is proven in Godot multiplayer. NAT traversal beyond direct connections is a later concern (clients connect to a public VPS, not to each other). **ENet traffic is unencrypted** (no TLS/DTLS); accepted for the MVP — no payment or personal data in match traffic. **Correction to Revision 2.1:** the claim that single-use, account-bound tokens prevent impersonation was wrong — a stolen token can be replayed within its window to join as its account (architecture §5.3, token-theft row); single-use limits this to a race, it does not prevent it. DTLS/encryption is a post-MVP option.
 
 ---
 
@@ -131,39 +131,41 @@ Each record follows the same shape: **Context** (the problem and the constraints
 
 ---
 
-## ADR-08 — Hosting: one Hetzner Singapore VPS for the MVP
+## ADR-08 — Hosting: one DigitalOcean Singapore Droplet for the MVP
 
 **Status:** PROPOSED
 
 **Context:** The MVP needs one machine for Nakama + PostgreSQL + match servers + allocator, close to Dhaka, at the lowest credible cost, operable by one developer.
 
-**Decision:** **One Hetzner Cloud VPS in Singapore, CX22-class (2 vCPU, 4 GB RAM, 40 GB NVMe), ~€4–8/month + €0.50/month IPv4** (prices UNVERIFIED — verify at order time). Docker Compose runs all services on the one box.
+**Decision:** **One DigitalOcean Droplet, Basic, in Singapore ($24/month: 4 GiB RAM, 2 vCPUs, 80 GB SSD, 4 TB transfer; public IPv4 included).** Docker Compose runs all services on the one box. **Correction to v1.0 (mandatory — finding F-01):** v1.0 recommended a Hetzner "CX22-class" Singapore VPS at ~€4–8/month. That plan is deprecated and no longer available for order, and the CX line is not offered in Singapore at all (Hetzner Docs, "Deprecated server plans" and "Locations"). At equivalent 2 vCPU / 4 GB specifications in Singapore, DigitalOcean ($24/month) is cheaper than Hetzner CPX22 (~€26.49–26.99/month + €0.50 IPv4, ~$31–32/month) and includes 4 TB of transfer (against 1 TB) with the IPv4 address included. Prices verified 25 Dec 2026 (digitalocean.com/pricing/droplets; Hetzner price guides verified Jul–Dec 2026); re-verify at order time. No VPS is needed during development (Phases 3–5, $0) — the server is ordered in Phase 6.
 
 **Alternatives considered:**
-- DigitalOcean / Fly.io Singapore — fallbacks if Hetzner Singapore is unavailable; slightly higher cost, same self-managed burden.
+- Hetzner CPX22 Singapore (~€27/month) — fallback if DigitalOcean Singapore is unavailable; same specifications, higher price, less included traffic.
+- DigitalOcean Basic smaller ($18/month, 2 GiB RAM / 2 vCPUs) — possible cheaper option if 2 GB RAM proves enough in Phase 6 load tests; probably too little for Nakama + PostgreSQL + match servers on one box.
+- Fly.io Singapore — fallback; prices UNVERIFIED.
 - Heroic Cloud — rejected: $600/month minimum (ADR-03).
 - AWS / GCP — rejected for the MVP: highest complexity and cost for no benefit at this scale.
 - No server (local-only greybox forever) — rejected: the game is online multiplayer; the server must exist by Phase 6.
 
-**Consequences:** ~€5/month all-in during development; single point of failure (accepted for the MVP); Singapore latency from Dhaka is UNVERIFIED and must be measured in Phase 6 (Assumption AS-1).
+**Consequences:** ~$24/month during closed testing (Phases 3–5: $0, no server yet); single point of failure (accepted for the MVP); Singapore latency from Dhaka is UNVERIFIED and must be measured in Phase 6 (Assumption AS-1).
 
 ---
 
-## ADR-09 — iOS build: export on Linux, build and sign on Codemagic (free tier)
+## ADR-09 — iOS build: one Codemagic job on a Mac mini M2 (export, build, and sign on the Mac)
 
 **Status:** PROPOSED
 
 **Context:** No Mac, no Xcode, no Apple Developer account on record. An iPhone build cannot be produced without macOS + Xcode + the $99/year account. The pipeline must work without buying a Mac.
 
-**Decision:** Export the Xcode project headless on the Linux VM (tested shortcut: Godot writes the `.xcodeproj` on Linux with a warning), then **build, sign, and upload to TestFlight on Codemagic's free personal tier (250 macOS M2 minutes/month; beyond that $0.095/min)**. Certificates live in Codemagic secrets, never in git.
+**Decision:** **One Codemagic workflow on a Mac mini M2** (`codemagic.yaml` at the repo root, `instance_type: mac_mini_m2`): the job checks out the repo, installs the pinned Godot 4.8.x + matching export templates, injects the real App Store Team ID into `export_presets.cfg` from Codemagic secrets, exports the Xcode project **on the Mac** (`godot --headless --export-release "iOS"`), then builds, signs, and uploads to TestFlight on Codemagic's free personal tier (250 macOS M2 minutes/month; beyond that $0.095/min). Certificates live in Codemagic secrets, never in git. **Correction to v1.0 (mandatory — finding F-02):** v1.0 had the Linux VM generate the Xcode project for Codemagic to build, without defining how it got there. The export now runs on the Mac, which is the official Godot path (Godot Docs, "Exporting for iOS": "You must export for iOS from a computer running macOS with Xcode installed"). The Linux headless export is an explicitly optional local verification step only — it must not block Phase 3 and is not an acceptance criterion for Phase 3 or the iOS pipeline; the pipeline acceptance test runs on macOS (architecture §10.3). The committed export preset carries a 10-character placeholder Team ID; the real Team ID is injected by CI from secrets (architecture §10.3).
 
 **Alternatives considered:**
-- GitHub Actions `macos-*` runners — fallback: same Mac dependency, more configuration.
+- GitHub Actions `macos-*` runners — fallback: same Mac dependency, more configuration. (macOS runners $0.062/min; Free-plan included compute usage is $12/month, ≈193 macOS minutes/month for a private repo — GitHub Docs, checked 25 Dec 2026.)
 - Borrow/rent a Mac — fallback for a one-off build, not a pipeline.
 - Buy a used Mac mini — only if the game earns it; not for the MVP.
 - Skip iOS — rejected as a release plan; desktop builds are a testing fallback only (§10.6 of the architecture doc).
 
-**Consequences:** $0 build cost within the free tier (~12 twenty-minute builds/month); the Apple Developer account ($99/year) is still required for TestFlight/App Store; the free tier was cut from 500 to 250 minutes in late 2026 — verify at signup.
+**Consequences:** $0 build cost within the free tier (~12 twenty-minute builds/month); the Apple Developer account ($99/year) is still required for TestFlight/App Store; the free tier was cut from 500 to 250 minutes in late 2026 — verified 25 Dec 2026 from codemagic.io/pricing, verify again at signup.
 
 ---
 
@@ -222,7 +224,7 @@ Each record follows the same shape: **Context** (the problem and the constraints
 
 **Status:** PROPOSED
 
-**Context:** Competitive integrity matters (Master Plan §4.3), but the player base starts at zero and the budget is ~€5/month. Third-party anti-cheat SDKs cost money, add client complexity, and raise privacy questions.
+**Context:** Competitive integrity matters (Master Plan §4.3), but the player base starts at zero and the budget is ~$24/month for the VPS. Third-party anti-cheat SDKs cost money, add client complexity, and raise privacy questions.
 
 **Decision:** **Server validation only** — authoritative simulation, speed/fire-rate/range/state validation, snap-back and kick for persistent violations, session tokens, and the report button with server match logs. No kernel-level anti-cheat, no client attestation, no hardware bans in the MVP.
 
@@ -231,7 +233,7 @@ Each record follows the same shape: **Context** (the problem and the constraints
 - Client-side cheat detection — rejected: a modified client can lie about its own checks; only the server's word counts.
 - No validation (trust the client) — rejected: violates the Master Plan.
 
-**Consequences:** Cheating by a determined attacker is possible but pointless (they can only lie about their own inputs, and the server validates those); collusion is handled by reports + logs, not by code. If cheating becomes a real problem after launch, the first step is log review — not an SDK purchase.
+**Consequences:** Cheating by a determined attacker is possible but pointless (they can only lie about their own inputs, and the server validates those); collusion is handled by reports + logs, not by code. If cheating becomes a real problem after launch, the first step is log review — not an SDK purchase. Match tokens are single-use and bound to accounts (architecture §5.2), issued by Nakama only. **Correction to Revision 2.1:** that binding does not prevent a stolen token from being used to impersonate its own account (architecture §5.3, token-theft row) — single-use limits the attack to a race, and the residual risk is accepted for the MVP.
 
 ---
 
